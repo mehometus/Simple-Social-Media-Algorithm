@@ -1,0 +1,34 @@
+import random
+
+topics = ["Gym", "Makeup", "Memes", "Politics", "Programming", "Science", "Sports", "Technology", "Travel", "Video Games"]
+
+weights = {topic: 1 for topic in topics}
+
+print("\ntype in Y or N.")
+
+while True:
+    choices = []
+
+    for w, weight in weights.items():
+        choices += [w] * weights[w]
+
+    current = random.choice(choices)
+    answer = input(f"\ndo you like {current}?").lower()
+
+    if answer == "q":
+        break
+
+    if answer == "y":
+        weights[current] += 1
+
+    elif answer == "n":
+        weights[current] = max(1, weights[current] - 1)
+
+print("\n\nFinal prefrence ranking:")
+
+ranked = sorted(weights.items(), key=lambda x: x[1], reverse=True)
+
+for topic, score in ranked:
+    print(f"{topic}: {score}")
+
+
